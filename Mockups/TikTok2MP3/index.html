@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#12141a">
+<title>Descargador MP3 de TikTok</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="root"><main class="card">
+      <header class="brand">
+        <h1>TikTok a MP3</h1>
+        <p class="subtitle">Convierte cualquier video de TikTok en un archivo de audio.</p>
+        <div class="wave" aria-hidden="true" id="wave"><span style="--h:28%;--i:0"></span><span style="--h:46%;--i:1"></span><span style="--h:70%;--i:2"></span><span style="--h:38%;--i:3"></span><span style="--h:86%;--i:4"></span><span style="--h:54%;--i:5"></span><span style="--h:32%;--i:6"></span><span style="--h:78%;--i:7"></span><span style="--h:100%;--i:8"></span><span style="--h:62%;--i:9"></span><span style="--h:40%;--i:10"></span><span style="--h:74%;--i:11"></span><span style="--h:50%;--i:12"></span><span style="--h:90%;--i:13"></span><span style="--h:66%;--i:14"></span><span style="--h:34%;--i:15"></span><span style="--h:58%;--i:16"></span><span style="--h:84%;--i:17"></span><span style="--h:44%;--i:18"></span><span style="--h:72%;--i:19"></span><span style="--h:36%;--i:20"></span><span style="--h:64%;--i:21"></span><span style="--h:48%;--i:22"></span><span style="--h:80%;--i:23"></span><span style="--h:30%;--i:24"></span><span style="--h:56%;--i:25"></span></div>
+      </header>
+
+      <div class="body">
+        <ol class="how" aria-label="Cómo se usa">
+          <li><span class="n">1</span><span>En TikTok toca <b>Compartir</b> y luego <b>Copiar enlace</b>.</span></li>
+          <li><span class="n">2</span><span>Pega el enlace en la casilla de abajo.</span></li>
+          <li><span class="n">3</span><span>Pulsa el botón rojo y espera unos segundos.</span></li>
+        </ol>
+
+        <form novalidate>
+          <label for="link">Enlace del video</label>
+          <div class="row">
+            <input id="link" type="url" inputmode="url" placeholder="https://www.tiktok.com/@usuario/video/…" required value="">
+            <button type="button" class="paste">Pegar</button>
+          </div>
+          <button type="submit" class="go" disabled>Descargar MP3</button>
+        </form>
+
+        <div class="feedback" role="status" aria-live="polite"></div>
+
+        <p class="privacy">No hace falta crear ninguna cuenta. El audio se descarga directamente a tu equipo.</p>
+      </div>
+    </main></div>
+
+<script src="app.js"></script>
+</body>
+</html>

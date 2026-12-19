@@ -1,0 +1,348 @@
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next';
+  src: url('fonts/atkinson-hyperlegible-next-var.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #eceff4;
+  --surface: #ffffff;
+  --ink: #12141a;
+  --ink-soft: #2b3040;
+  --muted: #4d566a;
+  --line: #d6dbe5;
+  --line-strong: #8a93a6;
+  --red: #d4123f;
+  --red-dark: #b40e34;
+  --cyan: #25f4ee;
+  --focus: #0b6f6a;
+  font-family: 'Atkinson Hyperlegible Next', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  font-size: 112.5%;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem 1rem;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+/* #root ocupa todo el ancho para que la tarjeta no se mueva según el texto de los mensajes */
+#root {
+  width: 100%;
+}
+
+.card {
+  width: min(620px, 100%);
+  margin-inline: auto;
+  background: var(--surface);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 1px 0 rgba(18, 20, 26, 0.04), 0 18px 48px -18px rgba(18, 20, 26, 0.28);
+}
+
+/* ---- Cabecera: la onda de audio es el elemento que recuerda a la app ---- */
+.brand {
+  padding: 2rem 2rem 1.5rem;
+  background: var(--ink);
+  color: #fff;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  margin: 0.45rem 0 0;
+  color: #c3c9d6;
+  text-wrap: balance;
+}
+
+.wave {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  height: 56px;
+  margin-top: 1.5rem;
+}
+
+.wave span {
+  flex: 1 1 0;
+  max-width: 8px;
+  height: var(--h);
+  min-width: 3px;
+  border-radius: 4px;
+  background: var(--red);
+  /* Sombra cian desplazada: el guiño cromático del logo de TikTok */
+  box-shadow: -2px 2px 0 var(--cyan);
+  transform-origin: center;
+}
+
+.wave.busy span {
+  animation: bar 0.9s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -70ms);
+}
+
+@keyframes bar {
+  from {
+    transform: scaleY(0.25);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.body {
+  padding: 1.75rem 2rem 1.5rem;
+}
+
+/* ---- Cómo se usa ---- */
+.how {
+  list-style: none;
+  margin: 0 0 1.75rem;
+  padding: 0;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.how li {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.n {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-weight: 800;
+  color: #fff;
+  background: var(--ink);
+}
+
+.how b {
+  font-weight: 700;
+}
+
+/* ---- Formulario ---- */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+label {
+  font-weight: 700;
+}
+
+.row {
+  display: flex;
+  gap: 0.6rem;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  min-height: 58px;
+  padding: 0.8rem 1rem;
+  font: inherit;
+  color: var(--ink);
+  background: #fff;
+  border: 2px solid var(--line-strong);
+  border-radius: 12px;
+  transition: border-color 0.15s;
+}
+
+input::placeholder {
+  color: #6b7488;
+}
+
+input:hover:not(:disabled) {
+  border-color: var(--ink-soft);
+}
+
+input:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-color: var(--ink);
+}
+
+input:disabled {
+  background: #f2f4f8;
+  color: var(--muted);
+}
+
+button {
+  min-height: 58px;
+  padding: 0.8rem 1.25rem;
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  background: var(--red);
+  border: 2px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background-color 0.15s, transform 0.06s;
+}
+
+button:hover:not(:disabled) {
+  background: var(--red-dark);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+button:disabled {
+  /* 4.9:1 sobre el gris: el texto «Descargar MP3» se lee aunque el botón esté apagado */
+  color: #565e70;
+  background: #dde1e9;
+  cursor: not-allowed;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.paste {
+  flex: none;
+  color: var(--ink);
+  background: #fff;
+  border-color: var(--line-strong);
+}
+
+.paste:hover:not(:disabled) {
+  background: #f2f4f8;
+  border-color: var(--ink-soft);
+}
+
+.paste:disabled {
+  border-color: var(--line);
+  background: #f2f4f8;
+}
+
+.go {
+  font-size: 1.15rem;
+  min-height: 62px;
+}
+
+/* ---- Mensajes ---- */
+.feedback {
+  min-height: 3.5rem;
+  margin-top: 1.25rem;
+}
+
+.msg {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.msg small {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.85rem;
+}
+
+.ico {
+  flex: none;
+  margin-top: 0.05rem;
+}
+
+.info {
+  color: var(--ink-soft);
+  background: #eef1f6;
+}
+
+.success {
+  color: #0d5c33;
+  background: #e3f4ea;
+}
+
+.error {
+  color: #9b0f2c;
+  background: #fdebef;
+}
+
+.privacy {
+  margin: 1.25rem 0 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+  text-wrap: balance;
+}
+
+.spinner {
+  flex: none;
+  width: 1.3rem;
+  height: 1.3rem;
+  margin-top: 0.1rem;
+  border: 3px solid var(--line);
+  border-top-color: var(--ink);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 480px) {
+  .brand {
+    padding: 1.5rem 1.25rem 1.25rem;
+  }
+  h1 {
+    font-size: 1.9rem;
+  }
+  .body {
+    padding: 1.4rem 1.25rem 1.25rem;
+  }
+  .row {
+    flex-direction: column;
+  }
+  .paste {
+    min-height: 52px;
+  }
+  .wave {
+    height: 44px;
+    gap: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 2.4s;
+  }
+  /* Sin movimiento: mientras convierte, la onda solo cambia de opacidad */
+  .wave.busy span {
+    animation: none;
+    opacity: 0.55;
+  }
+}

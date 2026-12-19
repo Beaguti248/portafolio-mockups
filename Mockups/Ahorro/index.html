@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b5a54">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke-width='6'%3E%3Crect width='24' height='24' rx='6' fill='%230b5a54'/%3E%3Cg transform='rotate(-90 12 12)'%3E%3Ccircle cx='12' cy='12' r='5.5' stroke='%23fff' stroke-width='3.4' stroke-dasharray='20 14.6'/%3E%3C/g%3E%3C/svg%3E">
+<meta name="description" content="Mockup de Ahorro: dime cuánto tienes y cuánto pagas de alquiler, y reparto el resto.">
+<title>Ahorro · reparte tu dinero</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="root"><main class="shell"><header class="top"><h1><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="6"><circle cx="12" cy="12" r="8" stroke="var(--c-rent)" stroke-dasharray="17.6 32.7" stroke-dashoffset="0"/><circle cx="12" cy="12" r="8" stroke="var(--c-essentials)" stroke-dasharray="6.8 43.5" stroke-dashoffset="-18.1"/><circle cx="12" cy="12" r="8" stroke="var(--c-savings)" stroke-dasharray="9.3 41" stroke-dashoffset="-25.6"/><circle cx="12" cy="12" r="8" stroke="var(--c-wants)" stroke-dasharray="14 36.3" stroke-dashoffset="-35.7"/></svg></span> Ahorro</h1>
+<p>Dime cuánto tienes y cuánto pagas de alquiler. Aparto lo seguro y reparto el resto.</p>
+</header>
+
+<div class="paso" data-paso="1">
+<nav aria-label="Pasos"><ol class="steps"><li class="active" aria-current="step"><span class="num">1</span>Tu dinero</li>
+<li class=""><span class="num">2</span>Alquiler</li>
+<li class=""><span class="num">3</span>Reparto</li>
+</ol>
+</nav>
+
+<form class="card" novalidate=""><h2 tabindex="-1">¿Cuánto dinero tienes?</h2>
+<p class="lead">El dinero que tienes disponible este mes, ya con impuestos descontados.</p>
+<div class="field"><label for="income">Mi dinero del mes</label><div class="money-input" id="income-box"><input id="income" inputmode="decimal" enterkeyhint="next" autocomplete="off" spellcheck="false" maxlength="40" placeholder="0,00" aria-invalid="false" aria-describedby="income-help" type="text" value="1850"><span class="suffix" aria-hidden="true">€</span></div>
+<div id="income-help" class="help"></div>
+</div>
+<div class="field"><label for="currency">Moneda</label><select id="currency"><option value="EUR" selected="">Euro (€)</option><option value="USD">Dólar estadounidense (US$)</option><option value="MXN">Peso mexicano (MX$)</option><option value="ARS">Peso argentino (AR$)</option><option value="COP">Peso colombiano (COL$)</option><option value="CLP">Peso chileno (CLP$)</option><option value="GBP">Libra esterlina (£)</option></select><p class="hint">Cambiar la moneda no convierte las cantidades.</p>
+</div>
+<div class="actions"><button type="submit" class="btn primary with-icon">Continuar<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></div>
+</form>
+
+</div>
+
+<div class="paso" data-paso="2" hidden>
+<nav aria-label="Pasos"><ol class="steps"><li class="done"><span class="num"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Tu dinero</li>
+<li class="active" aria-current="step"><span class="num">2</span>Alquiler</li>
+<li class=""><span class="num">3</span>Reparto</li>
+</ol>
+</nav>
+
+<form class="card" novalidate=""><h2 tabindex="-1">Antes de repartir: ¿cuánto pagas de alquiler?</h2>
+<p class="lead">El alquiler es un gasto seguro: lo aparto <strong>primero</strong>, antes de repartir nada. Pon la cuota de un mes.</p>
+<div class="field"><label for="rent">Alquiler mensual</label><div class="money-input" id="rent-box"><input id="rent" inputmode="decimal" enterkeyhint="go" autocomplete="off" spellcheck="false" maxlength="40" placeholder="0,00" aria-invalid="false" aria-describedby="rent-help" type="text" value="520"><span class="suffix" aria-hidden="true">€</span></div>
+<div id="rent-help" class="help"></div>
+</div>
+<label class="check"><input type="checkbox" id="no-rent">No pago alquiler</label><details class="fixed" id="fixed-details"><summary>Otros gastos fijos (opcional)</summary><p class="hint">Luz, internet, suscripciones, cuotas… Se apartan antes de repartir, igual que el alquiler, y cuentan como necesidades.</p>
+<div id="fixed-box"></div></details><div class="actions"><button type="button" class="btn with-icon" id="back-1"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>Atrás</button><button type="submit" class="btn primary with-icon">Repartir mi dinero<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></div>
+</form>
+
+</div>
+
+<div class="paso" data-paso="3" hidden></div>
+
+<footer class="foot"><details class="backup"><summary>Copia de seguridad</summary><p class="hint">Tus datos solo viven en este navegador. Guárdalos en un archivo para no perderlos o llevarlos a otro dispositivo.</p>
+<div class="actions"><button type="button" class="btn" id="export">Exportar copia</button><label class="btn file-btn">Importar copia<input accept="application/json,.json" class="sr-only" type="file" id="import"></label></div>
+<p class="error" id="backup-error" role="alert" hidden></p>
+</details><p>Tus datos se guardan solo en este dispositivo.</p>
+</footer>
+</main>
+</div>
+
+<script src="motor.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

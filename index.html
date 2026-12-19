@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portafolio · Beatriz Gutierrez</title>
+<meta name="description" content="Portafolio de Beatriz Gutierrez: webs, apps móviles y herramientas de escritorio con demos navegables en vivo.">
+<meta name="author" content="Beatriz Gutierrez">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0c0d10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23ff7a45'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='Segoe UI,Arial,sans-serif' font-size='14' font-weight='800' fill='%231a0d06'%3EBG%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="portafolio/style.css">
+</head>
+<body>
+
+<a class="saltar" href="#proyectos">Saltar a los proyectos</a>
+
+<header class="barra">
+  <div class="contenedor barra-in">
+    <a class="marca" href="#inicio" aria-label="Inicio">
+      <span class="marca-logo" aria-hidden="true">BG</span>
+      <span class="marca-nombre" data-perfil="nombre">Portafolio</span>
+    </a>
+    <nav aria-label="Secciones">
+      <a href="#proyectos">Proyectos</a>
+      <a href="#stack">Tecnologías</a>
+      <a href="#contacto" data-si-contacto>Contacto</a>
+    </nav>
+    <button class="btn principal btn-barra" type="button" data-probar><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Probar una demo</button>
+    <button class="tema" type="button" aria-label="Cambiar tema claro u oscuro" title="Cambiar tema">
+      <svg class="ico-sol" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+      <svg class="ico-luna" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero contenedor" aria-labelledby="h-nombre">
+    <div class="hero-texto">
+      <p class="sello"><span class="punto" aria-hidden="true"></span><span id="sello-texto">Demos en vivo: pruébalas sin instalar nada</span></p>
+      <h1 id="h-nombre"><span data-perfil="nombre"></span></h1>
+      <p class="rol" data-perfil="rol"></p>
+      <p class="intro" data-perfil="intro"></p>
+      <div class="hero-acciones">
+        <a class="btn principal grande" href="#proyectos">Ver los proyectos<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+        <button class="btn grande" type="button" id="probar" data-probar><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Probar una demo</button>
+        <a class="btn grande" href="#contacto" data-si-contacto>Contactar</a>
+      </div>
+      <ul class="cifras" aria-label="Resumen">
+        <li><strong id="n-proyectos">0</strong><span>proyectos con demo</span></li>
+        <li><strong id="n-tipos">0</strong><span>tipos de app</span></li>
+        <li><strong id="n-tec">0</strong><span>tecnologías</span></li>
+      </ul>
+    </div>
+    <div class="escenario" id="escenario">
+      <p class="escenario-nota" aria-hidden="true"><span class="punto"></span>En vivo · interactivo</p>
+    </div>
+  </section>
+
+  <section class="contenedor indice-sec" aria-labelledby="t-indice">
+    <h2 id="t-indice" class="mini-titulo">En esta selección</h2>
+    <ol class="indice" id="indice"></ol>
+  </section>
+
+  <section id="proyectos" class="contenedor seccion" aria-labelledby="t-proyectos">
+    <div class="seccion-cab">
+      <div>
+        <p class="antetitulo">Trabajo seleccionado</p>
+        <h2 id="t-proyectos">Proyectos</h2>
+      </div>
+      <div class="filtros" role="group" aria-label="Filtrar por tipo"></div>
+    </div>
+    <p class="estado" id="estado" role="status"></p>
+    <div class="lista" id="grid"></div>
+  </section>
+
+  <section id="stack" class="contenedor seccion" aria-labelledby="t-stack">
+    <div class="seccion-cab">
+      <div>
+        <p class="antetitulo">Con qué trabajo</p>
+        <h2 id="t-stack">Tecnologías</h2>
+      </div>
+      <p class="nota">Pulsa una para ver los proyectos que la usan.</p>
+    </div>
+    <ul class="stack" id="lista-stack"></ul>
+  </section>
+
+  <section id="contacto" class="contenedor seccion" aria-labelledby="t-contacto" data-si-contacto>
+    <div class="contacto">
+      <h2 id="t-contacto">¿Hablamos?</h2>
+      <p>Si te interesa algún proyecto o quieres hacer uno nuevo, escríbeme.</p>
+      <div class="enlaces" id="enlaces"></div>
+    </div>
+  </section>
+
+  <section class="contenedor seccion cierre-sec" aria-labelledby="t-cierre">
+    <div class="cierre">
+      <p class="antetitulo">Antes de irte</p>
+      <h2 id="t-cierre">Todo lo que has visto funciona de verdad.</h2>
+      <p>Abre cualquier demo a pantalla completa y cambia entre escritorio, tableta y móvil para ver cómo se adapta.</p>
+      <div class="hero-acciones">
+        <button class="btn principal grande" type="button" data-probar><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Probar una demo</button>
+        <a class="btn grande" href="#inicio">Volver arriba<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="contenedor pie-in">
+    <div class="pie-marca">
+      <span class="marca-logo" aria-hidden="true">BG</span>
+      <div><strong data-perfil="nombre"></strong><span data-perfil="rol"></span></div>
+    </div>
+    <nav aria-label="Pie de página">
+      <a href="#proyectos">Proyectos</a>
+      <a href="#stack">Tecnologías</a>
+      <a href="#contacto" data-si-contacto>Contacto</a>
+    </nav>
+    <p class="pie-legal">© <span id="anio"></span> <span data-perfil="nombre"></span> · Las demos son versiones estáticas con datos de ejemplo.</p>
+  </div>
+</footer>
+
+<dialog id="detalle" aria-labelledby="d-titulo">
+  <div class="d-cab">
+    <div>
+      <p class="d-tipo" id="d-tipo"></p>
+      <h2 id="d-titulo"></h2>
+    </div>
+    <button class="cerrar" type="button" aria-label="Cerrar">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="d-cuerpo">
+    <figure class="visor">
+      <div class="visor-marco"><img id="d-img" alt=""></div>
+      <figcaption id="d-pie"></figcaption>
+    </figure>
+    <div class="miniaturas" id="d-mini" role="list"></div>
+    <div class="d-info">
+      <div>
+        <p id="d-desc"></p>
+        <ul class="puntos" id="d-puntos"></ul>
+      </div>
+      <aside>
+        <h3>Tecnologías</h3>
+        <ul class="tags" id="d-tags"></ul>
+        <div class="d-acciones" id="d-acciones"></div>
+      </aside>
+    </div>
+  </div>
+</dialog>
+
+<!-- Visor a pantalla completa: la demo real, con cambio de escritorio / tableta / móvil -->
+<dialog id="demo-vivo" aria-labelledby="v-titulo">
+  <div class="v-barra">
+    <div class="v-id"><span class="v-color" aria-hidden="true"></span><h2 id="v-titulo" tabindex="-1"></h2><span id="v-tipo"></span><span class="v-pos" id="v-pos"></span></div>
+    <div class="v-grupo" id="v-paginas" role="group" aria-label="Página de la demo" hidden></div>
+    <div class="v-grupo v-disp-grupo" id="v-disp" role="group" aria-label="Tamaño de pantalla">
+      <button type="button" data-d="escritorio" aria-pressed="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Escritorio</span></button>
+      <button type="button" data-d="tableta" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><span>Tableta</span></button>
+      <button type="button" data-d="movil" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><span>Móvil</span></button>
+    </div>
+    <div class="v-nav">
+      <button type="button" class="v-ico" id="v-ant" aria-label="Demo anterior"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+      <button type="button" class="v-ico" id="v-sig" aria-label="Demo siguiente"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      <a class="v-ext" id="v-ext" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span>Abrir en pestaña</span></a>
+      <button type="button" class="v-ico v-cerrar" id="v-cerrar" aria-label="Cerrar la demo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </div>
+  <div class="v-escenario" id="v-esc"><div class="v-marco" id="v-marco"><iframe id="v-iframe" title="Demo"></iframe></div></div>
+  <p class="v-pie"><kbd>Esc</kbd> para cerrar · <kbd>←</kbd> <kbd>→</kbd> para cambiar de demo</p>
+</dialog>
+
+<script src="portafolio/datos.js"></script>
+<script src="portafolio/app.js"></script>
+</body>
+</html>

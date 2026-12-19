@@ -1,0 +1,222 @@
+<!--
+  Mi Calendario de Ingresos
+  © 2026 Beatriz Gutierrez. Todos los derechos reservados.
+  Desarrollado por Beatriz Gutierrez.
+  Prohibida la copia, redistribución o modificación sin autorización expresa del autor.
+--><!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+                <title>Mi Calendario de Ingresos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="1" height="1" style="position:absolute;left:-9999px;overflow:hidden" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="g-verde" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2aa85f"/><stop offset="1" stop-color="#0d5f30"/></linearGradient>
+    <linearGradient id="g-rojo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ee5a4e"/><stop offset="1" stop-color="#a0170e"/></linearGradient>
+    <radialGradient id="g-brillo" cx=".3" cy=".18" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="currentColor" fill-opacity=".2"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/></symbol>
+  <symbol id="i-cash" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5" fill="currentColor" fill-opacity=".2"/><circle cx="12" cy="12" r="2.8" fill="currentColor" fill-opacity=".2"/><path d="M6 9.5v.01M18 14.5v.01"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5.5 3h13v18l-3.25-2-3.25 2-3.25-2-3.25 2V3Z" fill="currentColor" fill-opacity=".2"/><path d="M9 8.5h6M9 13h6"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".2"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1.1.8-1.1 1.6M12 17v.01"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><rect x="3.5" y="11" width="4.4" height="9" rx="1.3" fill="currentColor" fill-opacity=".55" stroke="none"/><rect x="9.8" y="4" width="4.4" height="16" rx="1.3" fill="currentColor" stroke="none"/><rect x="16.1" y="8" width="4.4" height="12" rx="1.3" fill="currentColor" fill-opacity=".78" stroke="none"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M4 16.5h16v2A2.5 2.5 0 0 1 17.5 21h-11A2.5 2.5 0 0 1 4 18.5Z" fill="currentColor" fill-opacity=".2"/><path d="M12 3v9m0 0-3.4-3.4M12 12l3.4-3.4"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M4 16.5h16v2A2.5 2.5 0 0 1 17.5 21h-11A2.5 2.5 0 0 1 4 18.5Z" fill="currentColor" fill-opacity=".2"/><path d="M12 12V3m0 0L8.6 6.4M12 3l3.4 3.4"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M6 8l.9 11.2A2 2 0 0 0 8.9 21h6.2a2 2 0 0 0 2-1.8L18 8Z" fill="currentColor" fill-opacity=".2"/><path d="M4 7.5h16M9.5 7.5V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2.5M10 11.5v5.5M14 11.5v5.5"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-moneda" viewBox="0 0 48 48"><g stroke="none">
+    <circle cx="24" cy="24" r="23.5" fill="#15803d" opacity=".18"/>
+    <circle cx="24" cy="24" r="21" fill="url(#g-verde)" stroke="#073d1d" stroke-opacity=".6" stroke-width="1"/>
+    <circle cx="24" cy="24" r="17.8" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1"/>
+    <circle cx="24" cy="24" r="21" fill="url(#g-brillo)"/>
+    <g transform="translate(24 24.9) scale(1.62) translate(-10.7 -12)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+      <path d="M17.2 7.4a7 7 0 1 0 0 9.2M4.2 10.3h9.4M4.2 13.7h9.4" stroke="#04230f" opacity=".35" transform="translate(0 .55)"/>
+      <path d="M17.2 7.4a7 7 0 1 0 0 9.2M4.2 10.3h9.4M4.2 13.7h9.4" stroke="#fff"/>
+    </g>
+  </g></symbol>
+  <symbol id="i-no" viewBox="0 0 48 48"><g stroke="none">
+    <circle cx="24" cy="24" r="23.5" fill="#b42318" opacity=".18"/>
+    <circle cx="24" cy="24" r="21" fill="url(#g-rojo)" stroke="#5f0c06" stroke-opacity=".6" stroke-width="1"/>
+    <circle cx="24" cy="24" r="17.8" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1"/>
+    <circle cx="24" cy="24" r="21" fill="url(#g-brillo)"/>
+    <g fill="none" stroke-linecap="round" stroke-width="4.4">
+      <path d="M16.6 16.6l14.8 14.8M31.4 16.6 16.6 31.4" stroke="#350503" opacity=".35" transform="translate(0 .9)"/>
+      <path d="M16.6 16.6l14.8 14.8M31.4 16.6 16.6 31.4" stroke="#fff"/>
+    </g>
+  </g></symbol>
+</svg>
+
+<!-- ═══ SPLASH ════════════════════════════════════════════ -->
+<div id="splash">
+  <div class="splash-icon"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg></div>
+  <h2>Mi Calendario de Ingresos</h2>
+  <p>Cargando…</p>
+</div>
+
+<main>
+  <!-- ═══ CABECERA ═══════════════════════════════════════════ -->
+  <header>
+    <h1>Calendario de Ingresos</h1>
+    <p>Registra tus días trabajados y dinero ganado</p>
+  </header>
+
+  <!-- ═══ TOTAL DESTACADO ════════════════════════════════════ -->
+  <div id="total-banner">
+    <div>
+      <div class="label"><svg class="ico" aria-hidden="true"><use href="#i-cash"/></svg><span>Total a cobrar</span></div>
+      <div class="dias-info" id="dias-info">Ningún día registrado</div>
+    </div>
+    <div id="total-amount">0 €</div>
+  </div>
+
+  <!-- ═══ BOTONES PRINCIPALES ═══════════════════════════════ -->
+  <div class="btn-row">
+    <button onclick="abrirCalculo()" class="btn btn-green"><svg class="ico" aria-hidden="true"><use href="#i-receipt"/></svg><span>Ver cálculo</span></button>
+    <button onclick="toggleAyuda()" class="btn btn-ghost" id="btn-ayuda" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-help"/></svg><span id="btn-ayuda-label">Ayuda</span></button>
+    <button onclick="abrirTotalAnio()" class="btn btn-ghost"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg><span>Total del año</span></button>
+    <button onclick="abrirModal('modal-backup')" class="btn btn-ghost"><svg class="ico" aria-hidden="true"><use href="#i-save"/></svg><span>Copia de seguridad</span></button>
+    <button onclick="confirmarBorrar()" class="btn btn-gray btn-full"><svg class="ico" aria-hidden="true"><use href="#i-trash"/></svg><span>Borrar mes actual</span></button>
+  </div>
+
+  <!-- ═══ BARRA DE AYUDA ════════════════════════════════════ -->
+  <div id="ayuda-bar">
+    <b>Modo ayuda</b><br>
+    Pulsa cualquier día para marcarlo como trabajado y añadir dinero.
+    Los días en <span style="color:#15803d;font-weight:700">verde</span> son días trabajados.
+    Los días en <span style="color:#5b6470;font-weight:700">gris</span> no están registrados.
+  </div>
+
+  <!-- ═══ NAVEGACIÓN MES ════════════════════════════════════ -->
+  <div id="nav-mes">
+    <button onclick="cambiarMes(-1)" aria-label="Mes anterior"><svg class="ico" aria-hidden="true"><use href="#i-left"/></svg></button>
+    <span id="mes-label"></span>
+    <button onclick="cambiarMes(+1)" aria-label="Mes siguiente"><svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></button>
+  </div>
+
+  <!-- ═══ CALENDARIO ════════════════════════════════════════ -->
+  <div id="calendario-wrap">
+    <div class="cal-grid" id="cal-grid"></div>
+    <ul class="leyenda" aria-label="Significado de los iconos">
+      <li><span class="dia-badge badge-trabajado" aria-hidden="true"><svg class="ico"><use href="#i-moneda"/></svg></span>Trabajado</li>
+      <li><span class="dia-badge badge-no" aria-hidden="true"><svg class="ico"><use href="#i-no"/></svg></span>Libre (no trabajé)</li>
+      <li><span class="punto-leyenda" aria-hidden="true"></span>Tiene nota</li>
+    </ul>
+  </div>
+
+  <!-- ═══ FOOTER ════════════════════════════════════════════ -->
+  <footer>
+    Los datos se guardan en este dispositivo. Nadie más puede verlos.<br>
+    Haz copias de seguridad de vez en cuando para no perderlas.<br>
+    <button onclick="abrirModal('modal-acerca')" class="link-acerca">Acerca de esta app</button>
+  </footer>
+</main>
+
+<!-- ═══ MODAL: Editar día ════════════════════════════════ -->
+<div class="modal-overlay" id="modal-dia" aria-modal="true" role="dialog">
+  <div class="modal">
+    <button onclick="cerrarModal('modal-dia')" class="close-btn" aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <h2 id="modal-dia-titulo">Día</h2>
+    <div class="modo-toggle">
+      <button id="btn-modo-directo" class="modo-btn activo" onclick="setModoEntrada('directo')">Importe directo</button>
+      <button id="btn-modo-horas" class="modo-btn" onclick="setModoEntrada('horas')">Horas × €</button>
+    </div>
+    <div id="seccion-directo">
+      <label for="input-euro">¿Cuánto ganaste este día? (€)</label>
+      <input id="input-euro" inputmode="decimal" placeholder="Ej: 50 o 12,50…" autocomplete="off" type="text">
+    </div>
+    <div id="seccion-horas" style="display:none">
+      <label for="input-horas">Horas trabajadas</label>
+      <input id="input-horas" inputmode="decimal" placeholder="Ej: 8…" type="text" autocomplete="off">
+      <label for="input-precio-hora">Precio por hora (€)</label>
+      <input id="input-precio-hora" inputmode="decimal" placeholder="Ej: 12,50…" type="text" autocomplete="off">
+      <div id="pista-precio-recordado">Precio recordado del último día. Revísalo si ha cambiado.</div>
+      <div id="preview-calculo">= 0.00 €</div>
+    </div>
+    <label for="input-nota">Nota (opcional)</label>
+    <input id="input-nota" type="text" maxlength="140" placeholder="Ej: turno extra, cliente canceló…" autocomplete="off">
+    <div class="modal-btns">
+      <button onclick="guardarDia()" class="btn btn-green"><svg class="ico ico-moneda" aria-hidden="true"><use href="#i-moneda"/></svg><span>Guardar como trabajado</span></button>
+      <button onclick="marcarNoTrabajado()" class="btn btn-gray"><svg class="ico ico-moneda" aria-hidden="true"><use href="#i-no"/></svg><span>No trabajé este día</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL: Ver cálculo ══════════════════════════════ -->
+<div class="modal-overlay" id="modal-calculo" aria-modal="true" role="dialog">
+  <div class="modal">
+    <button onclick="cerrarModal('modal-calculo')" class="close-btn" aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <h2>Cómo se calculó</h2>
+    <p class="nota-modal">Todos tus días trabajados:</p>
+    <ul id="calculo-lista"></ul>
+    <div id="calculo-total-line"><span>TOTAL</span><span id="calculo-total-val">0 €</span></div>
+    <button onclick="cerrarModal('modal-calculo')" class="btn btn-green" style="width:100%;margin-top:14px">Entendido</button>
+  </div>
+</div>
+
+<!-- ═══ MODAL: Total del año ════════════════════════════ -->
+<div class="modal-overlay" id="modal-anio" aria-modal="true" role="dialog">
+  <div class="modal">
+    <button onclick="cerrarModal('modal-anio')" class="close-btn" aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <h2>Total del año <span id="anio-titulo"></span></h2>
+    <p class="nota-modal">Suma de los 12 meses de este año:</p>
+    <ul id="anio-lista"></ul>
+    <div id="anio-total-line"><span>TOTAL AÑO</span><span id="anio-total-val">0 €</span></div>
+    <button onclick="cerrarModal('modal-anio')" class="btn btn-green" style="width:100%;margin-top:14px">Entendido</button>
+  </div>
+</div>
+
+<!-- ═══ MODAL: Copia de seguridad ═══════════════════════ -->
+<div class="modal-overlay" id="modal-backup" aria-modal="true" role="dialog">
+  <div class="modal">
+    <button onclick="cerrarModal('modal-backup')" class="close-btn" aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <h2>Copia de seguridad</h2>
+    <p class="nota-modal" style="margin-bottom:16px">Guarda tus datos en un archivo o recupera una copia guardada.</p>
+    <div class="modal-btns">
+      <button onclick="exportarDatos()" class="btn btn-green"><svg class="ico" aria-hidden="true"><use href="#i-save"/></svg><span>Exportar copia de seguridad</span></button>
+      <button onclick="document.getElementById('input-importar').click()" class="btn btn-ghost"><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg><span>Importar copia de seguridad</span></button>
+    </div>
+    <input type="file" id="input-importar" accept="application/json,.json" style="display:none" onchange="importarDatos(event)">
+  </div>
+</div>
+
+<!-- ═══ MODAL: Confirmar borrado ════════════════════════ -->
+<div class="modal-overlay" id="modal-borrar" aria-modal="true" role="dialog">
+  <div class="modal">
+    <button onclick="cerrarModal('modal-borrar')" class="close-btn" aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <h2>¿Borrar todo el mes?</h2>
+    <p style="font-size:1rem;margin-bottom:20px;color:var(--muted);line-height:1.5">Se eliminarán todos los datos del mes actual.<br>Podrás deshacerlo justo después, tocando el aviso que aparecerá abajo.</p>
+    <div class="modal-btns">
+      <button onclick="cerrarModal('modal-borrar')" class="btn btn-gray">Cancelar</button>
+      <button onclick="borrarMes()" class="btn btn-red">Sí, borrar todo</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL: Acerca de ═════════════════════════════════ -->
+<div class="modal-overlay" id="modal-acerca" aria-modal="true" role="dialog">
+  <div class="modal" style="text-align:center">
+    <button onclick="cerrarModal('modal-acerca')" class="close-btn" aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <div style="width:64px;height:64px;margin:0 auto 10px;display:grid;place-items:center;border-radius:18px;background:var(--green-soft);color:var(--green-dark)"><svg class="ico" style="width:32px;height:32px" aria-hidden="true"><use href="#i-cal"/></svg></div>
+    <h2 style="font-size:1.3rem;margin-bottom:4px">Mi Calendario de Ingresos</h2>
+    <p class="nota-modal" style="margin-bottom:20px">Versión 1.0</p>
+    <div style="background:var(--green-soft);border-radius:12px;padding:16px 20px;margin-bottom:16px;text-align:left">
+      <p style="font-size:.95rem;color:var(--muted);margin-bottom:4px"><b>Desarrollado por</b></p>
+      <p style="font-size:1.4rem;font-weight:800;color:var(--green-dark)" translate="no">Beatriz Gutierrez</p>
+    </div>
+    <p style="font-size:.85rem;color:var(--muted);line-height:1.5;margin-bottom:16px">© 2026 Beatriz Gutierrez. Todos los derechos reservados.<br>Prohibida la copia o redistribución<br>sin autorización expresa del autor.</p>
+    <button onclick="cerrarModal('modal-acerca')" class="btn btn-green" style="width:100%">Cerrar</button>
+  </div>
+</div>
+
+<!-- ═══ NOTIFICACIÓN FLOTANTE ════════════════════════════ -->
+<div id="notif" role="alert" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

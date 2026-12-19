@@ -1,0 +1,717 @@
+/* Base global. Los estilos de la interfaz viven en App.css. */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('fonts/ibm-plex-sans-var.woff2') format('woff2');
+  font-weight: 100 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  font-family: 'IBM Plex Sans', system-ui, 'Segoe UI', Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+/* ---------- Tokens ---------- */
+:root {
+  --bg: #0a0c10;
+  --surface: #11141a;
+  --raised: #181c24;
+  --raised-hover: #1f242e;
+  --line: #232935;
+  --line-strong: #323a4a;
+  --ink: #e9ecf2;
+  --muted: #9aa3b5;
+  --live: #ff5470;
+  --ok: #3ddc97;
+  --warn: #f5a524;
+  --focus: #8ab4ff;
+
+  /* Colores de marca de cada plataforma: son la señal principal de la interfaz */
+  --twitch: #a970ff;
+  --youtube: #ff4e45;
+  --kick: #53fc18;
+  --tiktok: #25f4ee;
+
+  --radius: 14px;
+  --radius-sm: 9px;
+}
+
+/* ---------- Estructura ---------- */
+body {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 14px 18px 18px;
+  gap: 14px;
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+  top: 8px;
+  z-index: 10;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+  text-decoration: none;
+}
+.skip:focus-visible {
+  left: 8px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex: none;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.brand-mark {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: var(--raised);
+  border: 1px solid var(--line-strong);
+}
+.brand-mark svg {
+  width: 22px;
+  height: 22px;
+}
+.brand h1 {
+  font-size: 1.125rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.brand p {
+  margin-top: 1px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+/* Estado de conexión */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  max-width: 420px;
+  padding: 8px 14px;
+  /* Radio fijo (no 999px): con varios estados la píldora ocupa varias líneas y no debe volverse un óvalo */
+  border-radius: 20px;
+  line-height: 1.35;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.pill .dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--warn);
+}
+.pill.on {
+  color: var(--ink);
+  border-color: color-mix(in srgb, var(--live) 55%, var(--line));
+}
+.pill.on .dot {
+  background: var(--live);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--live) 60%, transparent);
+  animation: live-ring 1.8s ease-out infinite;
+}
+@keyframes live-ring {
+  70%,
+  100% {
+    box-shadow: 0 0 0 8px transparent;
+  }
+}
+
+.layout {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(330px, 390px) minmax(0, 1fr);
+  gap: 14px;
+}
+
+.panel {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+/* ---------- Barra lateral ---------- */
+.side-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 18px 8px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.group {
+  padding: 16px 0 18px;
+}
+.group + .group {
+  border-top: 1px solid var(--line);
+}
+.group h2 {
+  margin-bottom: 12px;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+
+.hint {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+.notice {
+  margin: 0 0 12px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--warn) 40%, var(--line));
+  color: var(--ink);
+  font-size: 0.875rem;
+}
+
+/* Campos */
+.field {
+  display: block;
+  margin-top: 12px;
+}
+.field:first-of-type {
+  margin-top: 0;
+}
+.field > span:first-child {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+input[type='text'],
+input:not([type]),
+input[type='password'],
+select {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  transition: border-color 0.15s;
+}
+input::placeholder {
+  color: #7a8396;
+}
+input[type='text']:hover,
+input:not([type]):hover,
+input[type='password']:hover,
+select:hover {
+  border-color: #46506a;
+}
+select {
+  /* Windows en modo oscuro: color explícito en el desplegable */
+  background-color: var(--bg);
+  color: var(--ink);
+}
+
+/* Interruptor (checkbox) */
+.switch {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  position: relative;
+  width: 38px;
+  height: 22px;
+  margin: 0;
+  border-radius: 999px;
+  background: var(--line-strong);
+  cursor: pointer;
+  transition: background-color 0.18s;
+}
+.switch::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--ink);
+  transition: transform 0.18s;
+}
+.switch:checked {
+  background: var(--c, var(--ok));
+}
+.switch:checked::after {
+  transform: translateX(16px);
+  background: #0a0c10;
+}
+
+/* Fila de canal por plataforma */
+.channels {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.chan {
+  --c: var(--ink);
+  padding: 10px 12px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--c);
+}
+.chan[data-p='twitch'] { --c: var(--twitch); }
+.chan[data-p='youtube'] { --c: var(--youtube); }
+.chan[data-p='kick'] { --c: var(--kick); }
+.chan[data-p='tiktok'] { --c: var(--tiktok); }
+
+.chan-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+.chan-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+.badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+.chan:has(.switch:not(:checked)) .chan-input {
+  opacity: 0.55;
+}
+.chan .field {
+  margin-top: 10px;
+}
+
+/* Interruptores con texto (sección de voz) */
+.toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 44px;
+  padding: 10px 0;
+  cursor: pointer;
+}
+.toggle .switch {
+  margin-top: 2px;
+}
+.toggle-title {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.toggle .hint {
+  margin-top: 2px;
+}
+
+/* Controles deslizantes */
+.sliders {
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
+}
+.slider-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.slider-head output {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+input[type='range'] {
+  width: 100%;
+  min-height: 28px;
+  margin: 0;
+  accent-color: var(--ink);
+  cursor: pointer;
+}
+input[type='range']:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Botones */
+.side-actions {
+  flex: none;
+  display: grid;
+  gap: 8px;
+  padding: 14px 18px 18px;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+.btn-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.btn,
+.primary,
+.danger {
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--raised);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+.btn:hover {
+  background: var(--raised-hover);
+  border-color: #46506a;
+}
+.btn[aria-pressed='true'] {
+  border-color: var(--warn);
+  color: var(--warn);
+}
+.primary {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+  font-weight: 650;
+}
+.primary:hover {
+  background: #ffffff;
+}
+.danger {
+  background: #c4243d;
+  border-color: #c4243d;
+  color: #fff;
+  font-weight: 650;
+}
+.danger:hover {
+  background: #d92c47;
+}
+
+input:focus-visible,
+select:focus-visible,
+button:focus-visible,
+a:focus-visible,
+.switch:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+input:focus-visible:not(.switch):not([type='range']),
+select:focus-visible {
+  border-color: var(--focus);
+  outline-offset: 0;
+}
+
+/* ---------- Chat ---------- */
+.chat {
+  min-width: 0;
+}
+.feed-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.feed-head h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 1rem;
+  font-weight: 650;
+}
+.count {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.feed-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--raised);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.15s, border-color 0.15s, opacity 0.15s;
+}
+.chip:hover {
+  background: var(--raised-hover);
+}
+.chip .swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c, var(--ink));
+}
+.chip[data-p='twitch'] { --c: var(--twitch); }
+.chip[data-p='youtube'] { --c: var(--youtube); }
+.chip[data-p='kick'] { --c: var(--kick); }
+.chip[data-p='tiktok'] { --c: var(--tiktok); }
+.chip.off {
+  opacity: 0.5;
+  text-decoration: line-through;
+  text-decoration-color: var(--muted);
+}
+.chip.on {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+.sep {
+  width: 1px;
+  align-self: stretch;
+  margin: 4px 6px;
+  background: var(--line-strong);
+}
+
+.feed {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+.feed.fs1 { font-size: 0.875rem; }
+.feed.fs2 { font-size: 1rem; }
+.feed.fs3 { font-size: 1.1875rem; }
+
+.msg {
+  --c: var(--ink);
+  display: grid;
+  /* Columnas fijas: hora y etiqueta alinean los nombres de todas las filas */
+  grid-template-columns: 4.6em 3.5em minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 8px;
+  padding: 7px 18px 7px 15px;
+  border-left: 3px solid var(--c);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 36px;
+}
+/* Las últimas filas se miden de verdad: si no, el mensaje nuevo nace con 36 px estimados,
+   crece al pintarse y queda medio tapado bajo el borde del chat aunque el auto-scroll esté activo. */
+.msg:nth-last-child(-n + 12) {
+  content-visibility: visible;
+}
+.msg + .msg {
+  border-top: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
+}
+.msg[data-p='twitch'] { --c: var(--twitch); }
+.msg[data-p='youtube'] { --c: var(--youtube); }
+.msg[data-p='kick'] { --c: var(--kick); }
+.msg[data-p='tiktok'] { --c: var(--tiktok); }
+
+.time {
+  color: var(--muted);
+  font-size: 0.8125em;
+  font-variant-numeric: tabular-nums;
+}
+.tag {
+  display: inline-block;
+  justify-self: start;
+  min-width: 2.6em;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--c);
+  color: #0a0c10;
+  font-size: 0.75em;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+.who {
+  font-weight: 650;
+}
+.said {
+  color: #d3d8e3;
+}
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  margin: 12vh auto 0;
+  max-width: 34ch;
+  padding: 0 18px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 0.9375rem;
+}
+.empty strong {
+  color: var(--ink);
+  font-size: 1rem;
+}
+.empty svg {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 6px;
+  color: var(--line-strong);
+}
+
+/* ---------- Pantallas estrechas ---------- */
+@media (max-width: 900px) {
+  .app {
+    height: auto;
+    min-height: 100%;
+    padding: 12px;
+  }
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .side-scroll {
+    overflow: visible;
+  }
+  .chat {
+    height: 72dvh;
+  }
+  .pill {
+    max-width: 55vw;
+  }
+}
+@media (max-width: 520px) {
+  /* Con varios estados el texto no cabe junto al título: la píldora baja a su propia línea */
+  .topbar {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .brand p {
+    display: none;
+  }
+  .brand-mark {
+    display: none;
+  }
+  /* Hora y etiqueta en una línea y el mensaje debajo a todo el ancho: en columnas fijas
+     el texto quedaba en ~110 px y las URL se partían letra a letra */
+  .msg {
+    grid-template-columns: auto auto minmax(0, 1fr);
+    row-gap: 2px;
+  }
+  .msg > :last-child {
+    grid-column: 1 / -1;
+  }
+  .pill {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    padding: 7px 12px;
+    font-size: 0.8125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill.on .dot {
+    animation: none;
+  }
+  .switch,
+  .switch::after {
+    transition: none;
+  }
+}

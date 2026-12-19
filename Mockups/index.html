@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beatriz Gutierrez · Demos de aplicaciones</title>
+<meta name="description" content="Webs para negocios, apps móviles y herramientas de escritorio, cada una con una demo que se puede probar.">
+<meta name="theme-color" content="#0f1012">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff7a45'/%3E%3Cpath d='M10 9h12M10 16h12M10 23h7' stroke='%231a0d06' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  /* ===== Tema: oscuro por defecto, claro si el sistema lo pide o si se elige con el botón ===== */
+  :root {
+    --bg: #0f1012; --bg-2: #16181b; --card: #1a1c20; --line: #2a2d33;
+    --text: #ecedee; --muted: #9aa3ad;
+    --accent: #ff7a45; --accent-ink: #1a0d06; --glow: rgb(255 122 69 / .20);
+    --sombra: 0 40px 80px -40px rgb(0 0 0 / .9);
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-tema="oscuro"]) {
+      --bg: #f6f4f0; --bg-2: #eeebe5; --card: #ffffff; --line: #e1ddd5;
+      --text: #17181a; --muted: #5a5f67;
+      --accent: #c2410c; --accent-ink: #ffffff; --glow: rgb(194 65 12 / .12);
+      --sombra: 0 40px 80px -44px rgb(60 40 20 / .45);
+      color-scheme: light;
+    }
+  }
+  :root[data-tema="claro"] {
+    --bg: #f6f4f0; --bg-2: #eeebe5; --card: #ffffff; --line: #e1ddd5;
+    --text: #17181a; --muted: #5a5f67;
+    --accent: #c2410c; --accent-ink: #ffffff; --glow: rgb(194 65 12 / .12);
+    --sombra: 0 40px 80px -44px rgb(60 40 20 / .45);
+    color-scheme: light;
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  body {
+    margin: 0; position: relative; overflow-x: clip;
+    background: var(--bg); color: var(--text);
+    font: 16px/1.55 "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Resplandor y malla de puntos detrás de la portada */
+  body::before, body::after { content: ""; position: absolute; inset: 0 0 auto 0; height: min(920px, 110vh); pointer-events: none; }
+  body::before { z-index: -2; background:
+    radial-gradient(52% 55% at 78% 22%, var(--glow), transparent 72%),
+    radial-gradient(40% 45% at 8% 6%, color-mix(in srgb, #4f8cff 13%, transparent), transparent 70%); }
+  body::after { z-index: -1;
+    background-image: radial-gradient(color-mix(in srgb, var(--text) 15%, transparent) 1px, transparent 1.4px);
+    background-size: 26px 26px;
+    -webkit-mask-image: linear-gradient(to bottom, #000, transparent 85%); mask-image: linear-gradient(to bottom, #000, transparent 85%); }
+  h1, h2, h3, p, ul, figure { margin: 0; }
+  ul { padding: 0; list-style: none; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  .contenedor { width: min(1200px, 100% - 32px); margin-inline: auto; }
+  .saltar { position: absolute; left: -999px; top: 8px; z-index: 60; background: var(--accent); color: var(--accent-ink); padding: 10px 16px; border-radius: 10px; font-weight: 600; }
+  .saltar:focus { left: 16px; }
+
+  /* ===== Barra superior ===== */
+  .barra { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--bg) 78%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+  .barra-in { display: flex; align-items: center; gap: 6px; height: 62px; }
+  .marca { display: inline-flex; align-items: center; gap: 10px; margin-right: auto; font-weight: 700; letter-spacing: -.01em; text-decoration: none; }
+  .marca i { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--accent); color: var(--accent-ink); }
+  .barra nav { display: flex; gap: 2px; }
+  .barra nav a { text-decoration: none; color: var(--muted); font-size: 15px; padding: 8px 12px; border-radius: 10px; }
+  .barra nav a:hover { color: var(--text); background: var(--bg-2); }
+  .tema { display: grid; place-items: center; width: 40px; height: 40px; margin-left: 6px; border-radius: 50%; border: 1px solid var(--line); background: transparent; cursor: pointer; }
+  .tema:hover { border-color: var(--muted); }
+  @media (max-width: 600px) { .barra nav a[href="#stack"] { display: none; } .marca span { display: none; } }
+
+  /* ===== Botones y etiquetas ===== */
+  .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 10px 20px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--text); font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer; }
+  .btn:hover { border-color: var(--muted); background: var(--bg-2); }
+  .btn.principal { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .btn.principal:hover { filter: brightness(1.08); }
+  .btn svg { flex: none; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips li, .chip { font-size: 13px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--muted); }
+
+  /* ===== Portada ===== */
+  .hero { display: grid; grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr); gap: clamp(28px, 4.5vw, 64px); align-items: center; padding: clamp(36px, 7vw, 88px) 0 clamp(36px, 6vw, 72px); }
+  .rol { display: inline-flex; align-items: center; gap: 10px; color: var(--accent); font-weight: 700; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+  .rol::before { content: ""; width: 28px; height: 2px; background: currentColor; border-radius: 2px; }
+  .hero h1 { margin-top: 16px; font-size: clamp(46px, 8.6vw, 96px); line-height: .94; letter-spacing: -.045em; }
+  .hero h1 em { display: block; font-style: normal; color: var(--accent); }
+  .intro { max-width: 52ch; margin-top: 24px; color: var(--muted); font-size: clamp(17px, 1.9vw, 20px); }
+  .cifras { display: flex; flex-wrap: wrap; gap: 14px 44px; margin-top: 34px; }
+  .cifras li { display: flex; flex-direction: column; }
+  .cifras strong { font-size: 36px; line-height: 1.05; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .cifras span { color: var(--muted); font-size: 14px; }
+  .hero-acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+  .consejo { margin-top: 18px; color: var(--muted); font-size: 14px; }
+  @media (max-width: 980px) { .hero { grid-template-columns: 1fr; } }
+
+  /* ===== Marcos de dispositivo (la vista previa es la página real, a escala) ===== */
+  .ventana { background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--sombra); overflow: hidden; }
+  .ventana-barra { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; background: var(--bg-2); border-bottom: 1px solid var(--line); }
+  .ventana-barra i { display: block; width: 10px; height: 10px; border-radius: 50%; }
+  .ventana-barra i:nth-child(1) { background: #ff5f57; } .ventana-barra i:nth-child(2) { background: #febc2e; } .ventana-barra i:nth-child(3) { background: #28c840; }
+  .ventana-barra b { margin: 0 auto; transform: translateX(-18px); max-width: 60%; padding: 2px 16px; border-radius: 999px; background: var(--bg); color: var(--muted); font-size: 12px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pantalla { position: relative; overflow: hidden; background: #000; aspect-ratio: var(--ar); }
+  .pantalla iframe { position: absolute; top: 0; left: 0; border: 0; background: #fff; transform-origin: 0 0; pointer-events: none; }
+  .telefono { position: relative; width: 100%; padding: 3.4%; background: #0b0c0e; border-radius: 13% / 6%; box-shadow: inset 0 0 0 2px #30343b, var(--sombra); }
+  .telefono::before { content: ""; position: absolute; z-index: 2; top: 2.2%; left: 50%; width: 26%; height: 2.2%; transform: translateX(-50%); background: #000; border-radius: 99px; pointer-events: none; }
+  .telefono .pantalla { border-radius: 10% / 4.6%; }
+  .abrir { position: absolute; inset: 0; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: #fff; cursor: pointer; }
+  .abrir span { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; background: rgb(10 12 16 / .8); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); font-size: 15px; font-weight: 600; opacity: 0; transform: translateY(6px); transition: opacity .2s, transform .2s; }
+  .abrir:hover span, .abrir:focus-visible span { opacity: 1; transform: none; }
+  .abrir:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; border-radius: 0; }
+  @media (hover: none) { .abrir { place-items: end center; padding-bottom: 12px; } .abrir span { opacity: 1; transform: none; } }
+
+  .escenario { position: relative; padding-bottom: 7%; }
+  .escenario .ventana { width: 93%; }
+  .escenario .telefono { position: absolute; right: 0; bottom: 0; width: 27%; }
+  @media (max-width: 560px) { .escenario .telefono { width: 30%; } }
+
+  /* ===== Proyectos ===== */
+  .seccion { padding: clamp(28px, 5vw, 56px) 0 0; }
+  .seccion-cab { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px 24px; }
+  .seccion-cab h2 { font-size: clamp(30px, 4.4vw, 46px); letter-spacing: -.035em; line-height: 1.05; }
+  .seccion-cab p { color: var(--muted); max-width: 48ch; margin-top: 8px; }
+  .filtros { display: flex; flex-wrap: wrap; gap: 8px; }
+  .filtros button, .chip-tec { cursor: pointer; font-size: 14px; min-height: 40px; padding: 6px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--muted); }
+  .filtros button:hover, .chip-tec:hover { border-color: var(--muted); color: var(--text); }
+  .filtros button[aria-pressed="true"], .chip-tec[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
+  .estado { min-height: 1.6em; margin-top: 14px; color: var(--muted); font-size: 14px; }
+  .estado button { margin-left: 8px; padding: 0; border: 0; background: none; color: var(--accent); font-weight: 700; text-decoration: underline; cursor: pointer; }
+
+  .proyecto { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(26px, 5vw, 72px); align-items: center; padding: clamp(34px, 6vw, 68px) 0; border-top: 1px solid var(--line); }
+  .proyecto.inv .p-visual { order: -1; }
+  .p-num { color: var(--accent); font-size: 14px; font-weight: 700; letter-spacing: .1em; font-variant-numeric: tabular-nums; }
+  .p-tipo { margin-left: 10px; padding: 3px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+  .proyecto h3 { margin-top: 14px; font-size: clamp(32px, 4.6vw, 52px); line-height: 1; letter-spacing: -.04em; }
+  .p-desc { max-width: 50ch; margin-top: 16px; color: var(--muted); font-size: 17px; }
+  .puntos { display: grid; gap: 10px; margin-top: 20px; max-width: 52ch; }
+  .puntos li { display: flex; gap: 12px; align-items: flex-start; }
+  .puntos svg { flex: none; width: 22px; height: 22px; margin-top: 2px; padding: 3px; border-radius: 50%; background: color-mix(in srgb, var(--tinte) 24%, transparent); color: var(--text); stroke: currentColor; }
+  .proyecto .chips { margin-top: 22px; }
+  .p-acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .p-visual { position: relative; display: grid; place-items: center; padding: clamp(18px, 3.4vw, 44px); border-radius: 30px; border: 1px solid var(--line); overflow: hidden;
+    background: radial-gradient(85% 95% at 50% 42%, color-mix(in srgb, var(--tinte) 38%, transparent), transparent 74%), var(--bg-2); }
+  .p-visual .ventana { width: 100%; }
+  .p-visual .telefono { width: min(100%, 250px); }
+  @media (max-width: 900px) { .proyecto { grid-template-columns: 1fr; } .proyecto .p-visual, .proyecto.inv .p-visual { order: -1; } }
+
+  /* ===== Tecnologías y contacto ===== */
+  .tecs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .chip-tec small { margin-left: 6px; opacity: .75; font-variant-numeric: tabular-nums; }
+  .contacto { padding: clamp(28px, 5vw, 52px); border-radius: 28px; border: 1px solid var(--line); background: radial-gradient(70% 120% at 100% 0, var(--glow), transparent 70%), var(--card); }
+  .contacto h2 { font-size: clamp(28px, 4vw, 42px); letter-spacing: -.035em; }
+  .contacto p { max-width: 50ch; margin-top: 10px; color: var(--muted); }
+  .contacto .p-acciones { margin-top: 22px; }
+  footer { padding: 36px 0 52px; color: var(--muted); font-size: 14px; }
+  footer .contenedor { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 24px; border-top: 1px solid var(--line); }
+
+  /* ===== Visor a pantalla completa ===== */
+  dialog { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--bg); color: var(--text); }
+  dialog[open] { display: flex; flex-direction: column; }
+  dialog::backdrop { background: rgb(0 0 0 / .7); }
+  .v-barra { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--bg-2); }
+  .v-id { display: flex; align-items: baseline; gap: 12px; margin-right: auto; min-width: 0; }
+  .v-id h2 { font-size: 20px; letter-spacing: -.02em; }
+  .v-id h2:focus { outline: none; }
+  .v-id span { color: var(--muted); font-size: 13px; }
+  .v-grupo { display: inline-flex; gap: 2px; padding: 3px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); }
+  .v-grupo button { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 14px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font-size: 14px; font-weight: 600; cursor: pointer; }
+  .v-grupo button:hover { color: var(--text); }
+  .v-grupo button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+  .v-nav { display: inline-flex; align-items: center; gap: 8px; }
+  .v-ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); cursor: pointer; }
+  .v-ico:hover { border-color: var(--muted); }
+  .v-ext { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); font-size: 14px; font-weight: 600; text-decoration: none; }
+  .v-ext:hover { border-color: var(--muted); }
+  .v-escenario { flex: 1; min-height: 0; display: grid; place-items: center; padding: 14px 16px 6px; background: radial-gradient(70% 80% at 50% 40%, color-mix(in srgb, var(--tinte, var(--accent)) 22%, transparent), transparent 75%), var(--bg); }
+  .v-marco { position: relative; box-sizing: content-box; overflow: hidden; background: #fff; border-radius: 10px; box-shadow: var(--sombra); }
+  .v-marco.v-disp { border: 10px solid #0b0c0e; border-radius: 34px; box-shadow: inset 0 0 0 1px #30343b, var(--sombra); }
+  .v-marco iframe { display: block; border: 0; background: #fff; transform-origin: 0 0; }
+  .v-pie { padding: 8px 16px 12px; text-align: center; color: var(--muted); font-size: 13px; }
+  @media (max-width: 700px) { .v-disp-grupo { display: none; } .v-pie { display: none; } .v-escenario { padding: 0; } .v-marco { border-radius: 0; box-shadow: none; } .v-ext span { display: none; } }
+
+  /* ===== Movimiento: solo una vez, corto y con transform/opacity; nada si se pide reducir movimiento ===== */
+  @media (prefers-reduced-motion: no-preference) {
+    .js .rev { opacity: 0; transform: translateY(22px); transition: opacity .7s ease-out, transform .7s ease-out; }
+    .js .rev.visto { opacity: 1; transform: none; }
+    .hero-texto > * { animation: sube .7s ease-out backwards; }
+    .hero-texto > *:nth-child(2) { animation-delay: .06s; } .hero-texto > *:nth-child(3) { animation-delay: .12s; }
+    .hero-texto > *:nth-child(4) { animation-delay: .18s; } .hero-texto > *:nth-child(5) { animation-delay: .24s; } .hero-texto > *:nth-child(6) { animation-delay: .3s; }
+    .escenario .ventana { animation: sube .8s ease-out .1s backwards; }
+    .escenario .telefono { animation: sube .8s ease-out .3s backwards; }
+    @keyframes sube { from { opacity: 0; transform: translateY(24px); } }
+    dialog[open] { animation: aparece .22s ease-out; }
+    @keyframes aparece { from { opacity: 0; transform: scale(.985); } }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media (forced-colors: active) { .ventana, .telefono, .p-visual, .contacto { border: 2px solid CanvasText; } }
+</style>
+</head>
+<body>
+
+<a class="saltar" href="#proyectos">Saltar a los proyectos</a>
+
+<header class="barra">
+  <div class="contenedor barra-in">
+    <a class="marca" href="#inicio"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6h12M6 12h12M6 18h7"/></svg></i><span id="marca-nombre"></span></a>
+    <nav aria-label="Secciones">
+      <a href="#proyectos">Proyectos</a>
+      <a href="#stack">Tecnologías</a>
+      <a href="#contacto" id="nav-contacto" hidden>Contacto</a>
+      <a class="volver" href="../index.html">← Portafolio</a>
+    </nav>
+    <button class="tema" id="tema" type="button" aria-label="Cambiar entre tema claro y oscuro" title="Cambiar tema">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero contenedor" aria-labelledby="h-nombre">
+    <div class="hero-texto">
+      <p class="rol" id="h-rol"></p>
+      <h1 id="h-nombre"></h1>
+      <p class="intro" id="h-intro"></p>
+      <ul class="cifras" aria-label="Resumen">
+        <li><strong id="n-proyectos">0</strong><span>proyectos</span></li>
+        <li><strong id="n-tipos">0</strong><span>tipos de app</span></li>
+        <li><strong id="n-tec">0</strong><span>tecnologías</span></li>
+      </ul>
+      <div class="hero-acciones">
+        <a class="btn principal" href="#proyectos">Ver los proyectos</a>
+        <button class="btn" type="button" id="probar">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Probar una demo
+        </button>
+      </div>
+      <p class="consejo">Las vistas previas son la aplicación real, no una imagen: pulsa y pruébala.</p>
+    </div>
+    <div class="escenario" id="escenario"></div>
+  </section>
+
+  <section id="proyectos" class="contenedor seccion" aria-labelledby="t-proyectos">
+    <div class="seccion-cab">
+      <div>
+        <h2 id="t-proyectos">Proyectos</h2>
+        <p>Cada uno tiene una demo navegable con datos de ejemplo. Ábrela a pantalla completa y cambia entre escritorio, tableta y móvil.</p>
+      </div>
+      <div class="filtros" id="filtros" role="group" aria-label="Filtrar por tipo"></div>
+    </div>
+    <p class="estado" id="estado" role="status"></p>
+    <div id="lista"></div>
+  </section>
+
+  <section id="stack" class="contenedor seccion" aria-labelledby="t-stack">
+    <div class="seccion-cab">
+      <div>
+        <h2 id="t-stack">Tecnologías</h2>
+        <p>Pulsa una para ver solo los proyectos que la usan.</p>
+      </div>
+    </div>
+    <div class="tecs" id="tecs"></div>
+  </section>
+
+  <section id="contacto" class="contenedor seccion" aria-labelledby="t-contacto" hidden>
+    <div class="contacto">
+      <h2 id="t-contacto">¿Hablamos?</h2>
+      <p>Si te interesa algún proyecto o quieres hacer uno nuevo, escríbeme.</p>
+      <div class="p-acciones" id="enlaces"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="contenedor">
+    <span>© <span id="anio"></span> <span id="pie-nombre"></span></span>
+    <span>Las demos son versiones estáticas con datos de ejemplo: las apps originales usan React, Vite, Electron o un servidor, y estas reproducen su aspecto en HTML, CSS y JS planos.</span>
+  </div>
+</footer>
+
+<noscript><p style="padding:24px;text-align:center">Esta página necesita JavaScript para mostrar las demos.</p></noscript>
+
+<dialog id="visor" aria-labelledby="v-titulo">
+  <div class="v-barra">
+    <div class="v-id"><h2 id="v-titulo" tabindex="-1"></h2><span id="v-tipo"></span></div>
+    <div class="v-grupo" id="v-paginas" role="group" aria-label="Página de la demo" hidden></div>
+    <div class="v-grupo v-disp-grupo" id="v-disp" role="group" aria-label="Tamaño de pantalla">
+      <button type="button" data-d="escritorio" aria-pressed="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Escritorio</button>
+      <button type="button" data-d="tableta" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Tableta</button>
+      <button type="button" data-d="movil" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Móvil</button>
+    </div>
+    <div class="v-nav">
+      <button type="button" class="v-ico" id="v-ant" aria-label="Demo anterior"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+      <button type="button" class="v-ico" id="v-sig" aria-label="Demo siguiente"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      <a class="v-ext" id="v-ext" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span>Abrir en pestaña</span></a>
+      <button type="button" class="v-ico" id="v-cerrar" aria-label="Cerrar la demo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </div>
+  <div class="v-escenario" id="v-esc"><div class="v-marco" id="v-marco"><iframe id="v-iframe" title="Demo"></iframe></div></div>
+  <p class="v-pie">Esc para cerrar · ← → para cambiar de demo</p>
+</dialog>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+
+  /* ==========================================================================================
+     DATOS: todo lo que se ve sale de aquí. Para añadir o reordenar proyectos basta con editar
+     esta lista (el orden de la lista es el orden en la página).
+     Los campos vacíos no se muestran; si no hay datos de contacto, la sección no aparece.
+     ========================================================================================== */
+  var PERFIL = {
+    nombre: 'Beatriz Gutierrez',
+    rol: 'Desarrollo web y aplicaciones',
+    intro: 'Hago webs para negocios, apps móviles y herramientas de escritorio, desde el diseño hasta que funcionan. Cada proyecto tiene una demo que puedes probar aquí mismo.',
+    email: '',
+    github: '',      // p. ej. 'https://github.com/usuario'
+    linkedin: '',    // p. ej. 'https://www.linkedin.com/in/usuario'
+    otros: []        // p. ej. [{ texto: 'Instagram', url: 'https://...' }]
+  };
+
+  var PROYECTOS = [
+    { id: 'calaneta', nombre: 'CalaNeta', tipo: 'Web', color: '#1c6e7a', marco: 'navegador', w: 1440, h: 900,
+      descripcion: 'Web corporativa para una empresa de limpieza de la Costa Brava, con identidad visual propia (paleta mediterránea y tipografía cuidada). El formulario de presupuesto valida los campos y genera un resumen de la solicitud listo para copiar.',
+      puntos: ['4 páginas: inicio, servicios, confianza y contacto', 'Formulario con validación accesible y resumen de la solicitud', 'Paleta y tipografía propias definidas con Tailwind CSS 4', 'Menú móvil y diseño responsive'],
+      tec: ['React', 'Vite', 'Tailwind CSS', 'React Router'],
+      demo: 'CalaNeta/index.html',
+      paginas: [['Inicio', 'CalaNeta/index.html'], ['Servicios', 'CalaNeta/servicios.html'], ['Confianza', 'CalaNeta/confianza.html'], ['Contacto', 'CalaNeta/contacto.html']] },
+
+    { id: 'ahorro', nombre: 'Ahorro', tipo: 'Herramienta', color: '#0f766e', marco: 'navegador', w: 1440, h: 900,
+      descripcion: 'Asistente en tres pasos para planificar el mes. Indicas el dinero disponible, se aparta el alquiler como gasto fijo y el resto se reparte entre necesidades, ahorro y ocio.',
+      puntos: ['Asistente de 3 pasos: dinero, alquiler y reparto', 'Reparto automático con barra, detalle e importes', 'Iconos grandes y textos claros, pensados para personas mayores', 'La demo calcula de verdad con el mismo motor que la app'],
+      tec: ['React', 'Vite', 'CSS'],
+      demo: 'Ahorro/index.html', paginas: [] },
+
+    { id: 'horariomensual', nombre: 'HorarioMensual', tipo: 'App móvil', color: '#d4704a', marco: 'telefono', w: 390, h: 844, dispo: 'movil',
+      descripcion: 'App para organizar el horario de trabajo de cada mes. Calcula las horas por semana y del mes, marca festivos y vacaciones y guarda todo en el propio dispositivo. Se instala como app web o como app Android.',
+      puntos: ['Turnos, horas extra, festivos y vacaciones', 'Resumen semanal y mensual de horas', 'Tema claro y oscuro', 'Instalable como PWA y como app Android'],
+      tec: ['JavaScript', 'PWA', 'Capacitor', 'Android'],
+      demo: 'HorarioMensual/index.html', paginas: [] },
+
+    { id: 'calendarioingresos', nombre: 'CalendarioIngresos', tipo: 'App móvil', color: '#15803d', marco: 'telefono', w: 390, h: 844, dispo: 'movil',
+      descripcion: 'App para llevar la cuenta de los días trabajados y el dinero de cada día. Muestra el total del mes y del año y funciona sin conexión. Hay versión web y app Android.',
+      puntos: ['Registro de días trabajados e ingresos por día', 'Totales por mes y por año', 'Datos guardados en el dispositivo, sin conexión', 'App Android firmada con Capacitor'],
+      tec: ['HTML', 'CSS', 'JavaScript', 'Capacitor', 'Android'],
+      demo: 'CalendarioIngresos/index.html', paginas: [] },
+
+    { id: 'multichat', nombre: 'MultiChat', tipo: 'Herramienta', color: '#a970ff', marco: 'navegador', w: 1440, h: 900,
+      descripcion: 'Herramienta para streamers que junta en una sola vista los chats de varias plataformas. Se puede filtrar por plataforma, cambiar el tamaño del texto y hacer que lea los mensajes en voz alta.',
+      puntos: ['Chats de Twitch, YouTube, Kick y TikTok en un solo listado', 'Filtros por plataforma y tres tamaños de texto', 'Lectura de mensajes en voz alta en español', 'En la demo los mensajes van llegando solos'],
+      tec: ['React', 'TypeScript', 'Vite', 'tmi.js'],
+      demo: 'MultiChat/index.html', paginas: [] },
+
+    { id: 'frameanim', nombre: 'FrameAnim', tipo: 'Escritorio', color: '#29b6f6', marco: 'navegador', w: 1464, h: 861, fijo: true,
+      descripcion: 'Programa de animación 2D cuadro a cuadro para Windows. Lee la presión real del lápiz de las tabletas Huion, muestra los cuadros anterior y siguiente en transparencia (piel de cebolla) y reproduce la animación desde la línea de tiempo.',
+      puntos: ['Presión del lápiz con Windows Ink y WinTab', 'Piel de cebolla, capas y línea de tiempo con miniaturas', 'Reproducción de la animación y gestión de proyectos', 'En la demo: abre el proyecto de ejemplo y pulsa reproducir'],
+      tec: ['Electron', 'JavaScript', 'Canvas', 'Windows Ink / WinTab'],
+      demo: 'FrameAnim/index.html', paginas: [] },
+
+    { id: 'tiktok2mp3', nombre: 'TikTok2MP3', tipo: 'Herramienta', color: '#d4123f', marco: 'navegador', w: 1440, h: 900,
+      descripcion: 'Aplicación web con su propio servidor: el cliente envía el enlace, el servidor descarga el vídeo y extrae el audio en MP3. La interfaz informa de cada estado (enlace no válido, convirtiendo, listo para descargar).',
+      puntos: ['Frontend en React y servidor en Express', 'Descarga con yt-dlp y conversión con ffmpeg', 'Instrucciones en 3 pasos y botón «Pegar» para quien no es técnico', 'La demo simula la conversión'],
+      tec: ['React', 'Vite', 'Express', 'Node.js', 'yt-dlp', 'ffmpeg'],
+      demo: 'TikTok2MP3/index.html', paginas: [] }
+  ];
+
+  /* La portada enseña dos demos en vivo: una en portátil y otra en móvil (ids de arriba) */
+  var PORTADA = { escritorio: 'ahorro', movil: 'calendarioingresos' };
+
+  /* ========================================================================================== */
+  var $ = function (id) { return document.getElementById(id); };
+  var byId = {}; PROYECTOS.forEach(function (p) { byId[p.id] = p; });
+  var ICO_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+  var ICO_PLAY = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ---------- Perfil, cifras y contacto ---------- */
+  var partes = PERFIL.nombre.split(' ');
+  $('h-nombre').innerHTML = partes[0] + (partes.length > 1 ? '<em>' + partes.slice(1).join(' ') + '</em>' : '');
+  $('h-rol').textContent = PERFIL.rol;
+  $('h-intro').textContent = PERFIL.intro;
+  $('marca-nombre').textContent = PERFIL.nombre;
+  $('pie-nombre').textContent = PERFIL.nombre;
+  $('anio').textContent = new Date().getFullYear();
+  var tipos = [], tecs = {};
+  PROYECTOS.forEach(function (p) { if (tipos.indexOf(p.tipo) < 0) tipos.push(p.tipo); p.tec.forEach(function (t) { (tecs[t] = tecs[t] || []).push(p.nombre); }); });
+  $('n-proyectos').textContent = PROYECTOS.length;
+  $('n-tipos').textContent = tipos.length;
+  $('n-tec').textContent = Object.keys(tecs).length;
+
+  var enlaces = [];
+  if (PERFIL.email) enlaces.push(['Escribirme', 'mailto:' + PERFIL.email, true]);
+  if (PERFIL.github) enlaces.push(['GitHub', PERFIL.github]);
+  if (PERFIL.linkedin) enlaces.push(['LinkedIn', PERFIL.linkedin]);
+  (PERFIL.otros || []).forEach(function (o) { enlaces.push([o.texto, o.url]); });
+  if (enlaces.length) {
+    $('contacto').hidden = false; $('nav-contacto').hidden = false;
+    $('enlaces').innerHTML = enlaces.map(function (e) { return '<a class="btn' + (e[2] ? ' principal' : '') + '" href="' + e[1] + '" target="_blank" rel="noopener">' + e[0] + '</a>'; }).join('');
+  }
+
+  /* ---------- Marcos con la demo real a escala ---------- */
+  function marco(p, extra) {
+    var ar = '--ar:' + p.w + '/' + p.h;
+    var pantalla = '<div class="pantalla" data-w="' + p.w + '" data-h="' + p.h + '" style="' + ar + '">' +
+      '<iframe title="Vista previa de ' + p.nombre + '" tabindex="-1" scrolling="no" ' + (extra && extra.carga ? 'src="' + p.demo + '"' : 'data-src="' + p.demo + '"') + '></iframe>' +
+      '<button type="button" class="abrir" data-abrir="' + p.id + '" aria-label="Abrir la demo de ' + p.nombre + ' a pantalla completa"><span>' + ICO_PLAY + 'Probar la demo</span></button></div>';
+    if (p.marco === 'telefono') return '<div class="telefono">' + pantalla + '</div>';
+    return '<div class="ventana"><div class="ventana-barra" aria-hidden="true"><i></i><i></i><i></i><b>' + p.nombre + '</b></div>' + pantalla + '</div>';
+  }
+
+  /* Portada: portátil + móvil con demos en vivo */
+  $('escenario').innerHTML = marco(byId[PORTADA.escritorio], { carga: true }) + marco(byId[PORTADA.movil], { carga: true });
+
+  /* Un bloque por proyecto */
+  $('lista').innerHTML = PROYECTOS.map(function (p, i) {
+    var n = ('0' + (i + 1)).slice(-2) + ' / ' + ('0' + PROYECTOS.length).slice(-2);
+    return '<article class="proyecto rev" data-id="' + p.id + '" style="--tinte:' + p.color + '">' +
+      '<div class="p-texto"><p><span class="p-num">' + n + '</span><span class="p-tipo">' + p.tipo + '</span></p>' +
+      '<h3>' + p.nombre + '</h3><p class="p-desc">' + p.descripcion + '</p>' +
+      '<ul class="puntos">' + p.puntos.map(function (t) { return '<li>' + ICO_CHECK + '<span>' + t + '</span></li>'; }).join('') + '</ul>' +
+      '<ul class="chips" aria-label="Tecnologías de ' + p.nombre + '">' + p.tec.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' +
+      '<div class="p-acciones"><button type="button" class="btn principal" data-abrir="' + p.id + '">' + ICO_PLAY + 'Probar la demo</button>' +
+      '<a class="btn" href="' + p.demo + '" target="_blank" rel="noopener">Abrir en pestaña</a></div></div>' +
+      '<div class="p-visual">' + marco(p) + '</div></article>';
+  }).join('');
+
+  /* ---------- Escala de las vistas previas (la página real a tamaño de dispositivo, reducida) ---------- */
+  function escalar(box) {
+    var f = box.querySelector('iframe'), w = +box.getAttribute('data-w'), h = +box.getAttribute('data-h');
+    f.style.width = w + 'px'; f.style.height = h + 'px';
+    f.style.transform = 'scale(' + (box.getBoundingClientRect().width / w) + ')';   // ancho exacto (con decimales): evita una línea fina en el borde
+  }
+  var pantallas = [].slice.call(document.querySelectorAll('.pantalla'));
+  if (window.ResizeObserver) {
+    var ro = new ResizeObserver(function (es) { es.forEach(function (e) { escalar(e.target); }); });
+    pantallas.forEach(function (b) { ro.observe(b); });
+  } else { window.addEventListener('resize', function () { pantallas.forEach(escalar); }); }
+  pantallas.forEach(escalar);
+
+  /* Las demos del resto de la página se cargan al acercarse (la página abre rápido y gasta poco) */
+  var perezosos = [].slice.call(document.querySelectorAll('iframe[data-src]'));
+  function cargar(f) { if (f.dataset.src) { f.src = f.dataset.src; f.removeAttribute('data-src'); } }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { cargar(e.target); io.unobserve(e.target); } }); }, { rootMargin: '500px 0px' });
+    perezosos.forEach(function (f) { io.observe(f); });
+  } else { perezosos.forEach(cargar); }
+
+  /* Aparición al hacer scroll (una vez) */
+  var revs = [].slice.call(document.querySelectorAll('.rev'));
+  if ('IntersectionObserver' in window && !reduce.matches) {
+    var io2 = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visto'); io2.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    revs.forEach(function (r) { io2.observe(r); });
+  } else { revs.forEach(function (r) { r.classList.add('visto'); }); }
+
+  /* ---------- Filtros por tipo y por tecnología ---------- */
+  var filtro = { tipo: '', tec: '' };
+  function pintarFiltros() {
+    var t = ['Todos'].concat(tipos);
+    $('filtros').innerHTML = t.map(function (x, i) { return '<button type="button" data-tipo="' + (i ? x : '') + '" aria-pressed="' + ((i ? filtro.tipo === x : !filtro.tipo) ? 'true' : 'false') + '">' + x + '</button>'; }).join('');
+    $('tecs').innerHTML = Object.keys(tecs).sort(function (a, b) { return tecs[b].length - tecs[a].length || a.localeCompare(b); }).map(function (k) {
+      return '<button type="button" class="chip-tec" data-tec="' + k + '" aria-pressed="' + (filtro.tec === k ? 'true' : 'false') + '" title="' + tecs[k].join(', ') + '">' + k + '<small>' + tecs[k].length + '</small></button>';
+    }).join('');
+  }
+  function aplicar() {
+    var vis = 0;
+    [].slice.call(document.querySelectorAll('.proyecto')).forEach(function (el) {
+      var p = byId[el.getAttribute('data-id')];
+      var ok = (!filtro.tipo || p.tipo === filtro.tipo) && (!filtro.tec || p.tec.indexOf(filtro.tec) >= 0);
+      el.hidden = !ok;
+      if (ok) { el.classList.toggle('inv', vis % 2 === 1); vis++; }
+    });
+    var que = filtro.tec ? ' con ' + filtro.tec : (filtro.tipo ? ' de tipo «' + filtro.tipo + '»' : '');
+    $('estado').innerHTML = (filtro.tipo || filtro.tec) ? 'Mostrando ' + vis + ' de ' + PROYECTOS.length + ' proyectos' + que + '.<button type="button" id="quitar">Ver todos</button>' : '';
+    pintarFiltros();
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    // Los botones de filtro se vuelven a dibujar: se devuelve el foco al mismo para no perder el sitio con el teclado
+    if (b.hasAttribute('data-tipo')) {
+      filtro.tipo = b.getAttribute('data-tipo'); filtro.tec = ''; aplicar();
+      $('filtros').querySelector('[data-tipo="' + filtro.tipo + '"]').focus({ preventScroll: true });
+    } else if (b.hasAttribute('data-tec')) {
+      var k = b.getAttribute('data-tec');
+      filtro.tec = filtro.tec === k ? '' : k; filtro.tipo = ''; aplicar();
+      $('tecs').querySelector('[data-tec="' + k + '"]').focus({ preventScroll: true });
+      if (filtro.tec) $('proyectos').scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth' });
+    } else if (b.id === 'quitar') {
+      filtro = { tipo: '', tec: '' }; aplicar();
+      $('filtros').querySelector('[data-tipo=""]').focus({ preventScroll: true });
+    }
+    else if (b.hasAttribute('data-abrir')) abrir(b.getAttribute('data-abrir'));
+  });
+  aplicar();
+
+  /* ---------- Visor a pantalla completa ---------- */
+  var visor = $('visor'), idx = 0, disp = 'escritorio', pagina = 0, ultimoFoco = null;
+  var TAM = { tableta: [820, 1180], movil: [390, 860] };
+
+  function ajustar() {
+    if (!visor.open) return;
+    var p = PROYECTOS[idx], esc = $('v-esc'), m = $('v-marco'), f = $('v-iframe');
+    var cs = getComputedStyle(esc);
+    var aw = esc.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    var ah = esc.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    var d = (window.innerWidth <= 700 || p.fijo) ? 'escritorio' : disp;
+    var borde = d === 'escritorio' ? 0 : 20;
+    m.classList.toggle('v-disp', d !== 'escritorio');
+    var w, h;
+    if (d === 'escritorio' && p.fijo) {            // ventana de tamaño fijo (app de escritorio): se escala para que quepa entera
+      var s = Math.min(1, aw / p.w, ah / p.h);
+      w = p.w * s; h = p.h * s;
+      f.style.width = p.w + 'px'; f.style.height = p.h + 'px'; f.style.transform = 'scale(' + s + ')';
+    } else {
+      if (d === 'escritorio') { w = aw; h = ah; }
+      else { w = Math.min(TAM[d][0], aw - borde); h = Math.min(TAM[d][1], ah - borde); }
+      f.style.width = '100%'; f.style.height = '100%'; f.style.transform = 'none';
+    }
+    m.style.width = Math.floor(w) + 'px'; m.style.height = Math.floor(h) + 'px';
+  }
+  function pintarDisp() {
+    [].slice.call($('v-disp').querySelectorAll('button')).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-d') === disp ? 'true' : 'false'); });
+  }
+  function pintarPaginas(p) {
+    var g = $('v-paginas');
+    if (!p.paginas.length) { g.hidden = true; g.innerHTML = ''; return; }
+    g.hidden = false;
+    g.innerHTML = p.paginas.map(function (x, i) { return '<button type="button" data-pag="' + i + '" aria-pressed="' + (i === pagina ? 'true' : 'false') + '">' + x[0] + '</button>'; }).join('');
+  }
+  function cargarDemo() {
+    var p = PROYECTOS[idx], url = p.paginas.length ? p.paginas[pagina][1] : p.demo;
+    $('v-titulo').textContent = p.nombre;
+    $('v-tipo').textContent = p.tipo;
+    $('v-iframe').title = 'Demo de ' + p.nombre;
+    $('v-ext').href = url;
+    $('v-esc').style.setProperty('--tinte', p.color);
+    $('v-disp').hidden = !!p.fijo;
+    pintarPaginas(p); pintarDisp(); ajustar();
+    $('v-iframe').src = url;
+    try { history.replaceState(null, '', '#' + p.id); } catch (x) {}
+  }
+  function abrir(id) {
+    var i = PROYECTOS.indexOf(byId[id]);
+    if (i < 0) return;
+    idx = i; pagina = 0; disp = byId[id].dispo || 'escritorio';
+    ultimoFoco = document.activeElement;
+    if (!visor.open) visor.showModal();
+    cargarDemo();
+    $('v-titulo').focus();   // el foco entra en el visor: el lector de pantalla anuncia la demo y Tab llega a los controles
+  }
+  function mover(d) { idx = (idx + d + PROYECTOS.length) % PROYECTOS.length; pagina = 0; disp = PROYECTOS[idx].dispo || 'escritorio'; cargarDemo(); }
+
+  $('v-cerrar').addEventListener('click', function () { visor.close(); });
+  $('v-ant').addEventListener('click', function () { mover(-1); });
+  $('v-sig').addEventListener('click', function () { mover(1); });
+  $('v-disp').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { disp = b.getAttribute('data-d'); pintarDisp(); ajustar(); } });
+  $('v-paginas').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { pagina = +b.getAttribute('data-pag'); cargarDemo(); $('v-paginas').querySelector('[data-pag="' + pagina + '"]').focus(); } });
+  visor.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') mover(1); else if (e.key === 'ArrowLeft') mover(-1);
+  });
+  visor.addEventListener('close', function () {
+    $('v-iframe').src = 'about:blank';   // detiene la demo (temporizadores, etc.)
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (x) {}
+    if (ultimoFoco && ultimoFoco.focus) ultimoFoco.focus();
+  });
+  if (window.ResizeObserver) new ResizeObserver(ajustar).observe($('v-esc')); else window.addEventListener('resize', ajustar);
+  $('probar').addEventListener('click', function () { abrir(PORTADA.escritorio); });
+  if (location.hash.length > 1 && byId[location.hash.slice(1)]) abrir(location.hash.slice(1));
+
+  /* ---------- Tema claro / oscuro ---------- */
+  var root = document.documentElement, mq = window.matchMedia('(prefers-color-scheme: light)');
+  try { var g = localStorage.getItem('tema'); if (g) root.setAttribute('data-tema', g); } catch (x) {}
+  function efectivo() { return root.getAttribute('data-tema') || (mq.matches ? 'claro' : 'oscuro'); }
+  $('tema').addEventListener('click', function () {
+    var n = efectivo() === 'claro' ? 'oscuro' : 'claro';
+    root.setAttribute('data-tema', n);
+    try { localStorage.setItem('tema', n); } catch (x) {}
+    document.querySelector('meta[name="theme-color"]').setAttribute('content', n === 'claro' ? '#f6f4f0' : '#0f1012');
+  });
+})();
+</script>
+</body>
+</html>
